@@ -1,0 +1,46 @@
+EXPLORATORY DATA ANALYSIS (EDA) SUMMARY
+============================================================
+Raw rows loaded            : 284,807
+Exact duplicates removed   : 1,081
+Clean rows analyzed        : 283,726
+Normal transactions (0)    : 283,253
+Fraudulent transactions (1): 473 (0.1667%)
+Imbalance ratio (N : F)    : 598.84 : 1
+
+AMOUNT STATISTICS
+------------------------------------------------------------
+Normal -> min: 0.00 | median: 22.00 | mean: 88.41 | max: 25691.16
+Fraud  -> min: 0.00 | median: 9.82 | mean: 123.87 | max: 2125.87
+
+TOP POSITIVE CORRELATIONS WITH CLASS
+------------------------------------------------------------
+  V11     : +0.1491
+  V4      : +0.1293
+  V2      : +0.0846
+  V19     : +0.0336
+  V8      : +0.0331
+
+TOP NEGATIVE CORRELATIONS WITH CLASS
+------------------------------------------------------------
+  V17     : -0.3135
+  V14     : -0.2934
+  V12     : -0.2507
+  V10     : -0.2070
+  V16     : -0.1872
+
+IQR OUTLIER COUNTS (SELECTED FEATURES)
+------------------------------------------------------------
+  Amount  : 31,685 (11.17%)
+  V17     : 7,353 (2.59%)
+  V14     : 14,060 (4.96%)
+  V12     : 15,282 (5.39%)
+
+GENERATED FIGURES
+------------------------------------------------------------
+  - 01_normal_vs_fraud_amount.png
+  - 02_transaction_amount_distribution.png
+  - 03_fraud_transaction_distribution.png
+  - 04_correlation_heatmap.png
+  - 05_transaction_time_analysis.png
+  - 06_class_distribution.png
+  - 07_outlier_analysis.png

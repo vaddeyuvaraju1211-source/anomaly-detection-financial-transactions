@@ -1,0 +1,168 @@
+{
+  "validation": {
+    "isolation_forest": {
+      "model_key": "isolation_forest",
+      "model_name": "Isolation Forest",
+      "accuracy": 0.997345,
+      "precision": 0.261364,
+      "recall": 0.323944,
+      "f1_score": 0.289308,
+      "pr_auc": 0.147426,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            42423,
+            65
+          ],
+          [
+            48,
+            23
+          ]
+        ],
+        "tn": 42423,
+        "fp": 65,
+        "fn": 48,
+        "tp": 23
+      },
+      "predicted_anomalies": 88,
+      "actual_anomalies": 71
+    },
+    "local_outlier_factor": {
+      "model_key": "local_outlier_factor",
+      "model_name": "Local Outlier Factor",
+      "accuracy": 0.996241,
+      "precision": 0.021505,
+      "recall": 0.028169,
+      "f1_score": 0.02439,
+      "pr_auc": 0.013864,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            42397,
+            91
+          ],
+          [
+            69,
+            2
+          ]
+        ],
+        "tn": 42397,
+        "fp": 91,
+        "fn": 69,
+        "tp": 2
+      },
+      "predicted_anomalies": 93,
+      "actual_anomalies": 71
+    },
+    "random_forest": {
+      "model_key": "random_forest",
+      "model_name": "Random Forest",
+      "accuracy": 0.999577,
+      "precision": 0.895522,
+      "recall": 0.84507,
+      "f1_score": 0.869565,
+      "pr_auc": 0.85345,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            42481,
+            7
+          ],
+          [
+            11,
+            60
+          ]
+        ],
+        "tn": 42481,
+        "fp": 7,
+        "fn": 11,
+        "tp": 60
+      },
+      "predicted_anomalies": 67,
+      "actual_anomalies": 71
+    }
+  },
+  "test": {
+    "isolation_forest": {
+      "model_key": "isolation_forest",
+      "model_name": "Isolation Forest",
+      "accuracy": 0.997204,
+      "precision": 0.175676,
+      "recall": 0.183099,
+      "f1_score": 0.17931,
+      "pr_auc": 0.110586,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            42427,
+            61
+          ],
+          [
+            58,
+            13
+          ]
+        ],
+        "tn": 42427,
+        "fp": 61,
+        "fn": 58,
+        "tp": 13
+      },
+      "predicted_anomalies": 74,
+      "actual_anomalies": 71
+    },
+    "local_outlier_factor": {
+      "model_key": "local_outlier_factor",
+      "model_name": "Local Outlier Factor",
+      "accuracy": 0.996781,
+      "precision": 0.014706,
+      "recall": 0.014085,
+      "f1_score": 0.014388,
+      "pr_auc": 0.010914,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            42421,
+            67
+          ],
+          [
+            70,
+            1
+          ]
+        ],
+        "tn": 42421,
+        "fp": 67,
+        "fn": 70,
+        "tp": 1
+      },
+      "predicted_anomalies": 68,
+      "actual_anomalies": 71
+    },
+    "random_forest": {
+      "model_key": "random_forest",
+      "model_name": "Random Forest",
+      "accuracy": 0.99946,
+      "precision": 0.913793,
+      "recall": 0.746479,
+      "f1_score": 0.821705,
+      "pr_auc": 0.818625,
+      "confusion_matrix": {
+        "matrix": [
+          [
+            42483,
+            5
+          ],
+          [
+            18,
+            53
+          ]
+        ],
+        "tn": 42483,
+        "fp": 5,
+        "fn": 18,
+        "tp": 53
+      },
+      "predicted_anomalies": 58,
+      "actual_anomalies": 71
+    }
+  }
+}

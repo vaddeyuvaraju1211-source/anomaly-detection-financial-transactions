@@ -1,0 +1,82 @@
+{
+  "created_at_utc": "2026-12-29T11:32:26.093370+00:00",
+  "random_state": 42,
+  "transformed_feature_order": [
+    "Time",
+    "Amount",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28"
+  ],
+  "contamination_estimate_from_train": 0.001667,
+  "models": {
+    "isolation_forest": {
+      "display_name": "Isolation Forest",
+      "type": "unsupervised",
+      "train_seconds": 6.114,
+      "train_rows_used": 198608,
+      "path": "C:\\Users\\vadde\\OneDrive\\Desktop\\Anomaly detection FT\\models\\isolation_forest.joblib"
+    },
+    "local_outlier_factor": {
+      "display_name": "Local Outlier Factor",
+      "type": "unsupervised",
+      "novelty": true,
+      "train_seconds": 20.183,
+      "train_rows_used": 30000,
+      "path": "C:\\Users\\vadde\\OneDrive\\Desktop\\Anomaly detection FT\\models\\local_outlier_factor.joblib"
+    },
+    "random_forest": {
+      "display_name": "Random Forest",
+      "type": "supervised",
+      "class_weight": "balanced_subsample",
+      "selected_threshold": 0.399703,
+      "validation_f1_at_threshold": 0.869565,
+      "train_seconds": 128.799,
+      "train_rows_used": 198608,
+      "path": "C:\\Users\\vadde\\OneDrive\\Desktop\\Anomaly detection FT\\models\\random_forest.joblib"
+    }
+  },
+  "score_quantiles": {
+    "isolation_forest": {
+      "p50": -0.254119,
+      "p90": -0.199749,
+      "p95": -0.169161,
+      "p99": -0.074603,
+      "min": -0.299934,
+      "max": 0.109232
+    },
+    "local_outlier_factor": {
+      "p50": -1.385791,
+      "p90": -1.118764,
+      "p95": -0.997322,
+      "p99": -0.604369,
+      "min": -1.532832,
+      "max": 5.354025
+    }
+  }
+}

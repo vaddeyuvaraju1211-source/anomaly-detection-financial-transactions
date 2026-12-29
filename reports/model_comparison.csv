@@ -1,0 +1,4 @@
+model_key,model_name,accuracy,precision,recall,f1_score,pr_auc,tn,fp,fn,tp,predicted_anomalies,actual_anomalies
+random_forest,Random Forest,0.99946,0.913793,0.746479,0.821705,0.818625,42483,5,18,53,58,71
+isolation_forest,Isolation Forest,0.997204,0.175676,0.183099,0.17931,0.110586,42427,61,58,13,74,71
+local_outlier_factor,Local Outlier Factor,0.996781,0.014706,0.014085,0.014388,0.010914,42421,67,70,1,68,71

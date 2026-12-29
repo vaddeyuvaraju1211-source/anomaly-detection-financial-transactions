@@ -1,0 +1,40 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Large raw dataset (creditcard.csv is ~151 MB, exceeds GitHub's 100 MB file limit)
+data/raw/*.csv
+data/raw/*.zip
+
+# Keep lightweight processed summary JSON; ignore large CSV/parquet dumps
+data/processed/*.csv
+data/processed/*.parquet
+
+# Large binary models (regenerated via `python src/train.py`); metadata JSON stays tracked
+models/*.joblib
+models/*.pkl
+
+# Local runtime SQLite database
+*.db
+*.sqlite
+*.sqlite3
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Environment variables / secrets
+.env
+.env.*
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
