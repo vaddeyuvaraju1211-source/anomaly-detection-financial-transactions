@@ -17,8 +17,9 @@ data/raw/*.zip
 data/processed/*.csv
 data/processed/*.parquet
 
-# Large binary models (regenerated via `python src/train.py`); metadata JSON stays tracked
-models/*.joblib
+# Trained models (*.joblib total ~19 MB, all under GitHub's 100 MB limit)
+# are tracked so cloud deployments (e.g., Streamlit Community Cloud) work
+# immediately out of the box.
 models/*.pkl
 
 # Local runtime SQLite database

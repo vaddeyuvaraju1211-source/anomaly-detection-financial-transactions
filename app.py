@@ -64,7 +64,7 @@ st.set_page_config(
     page_title="Financial Transaction Anomaly Detection",
     page_icon="🛡️",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="auto",
 )
 
 CUSTOM_CSS = """
@@ -93,6 +93,7 @@ CUSTOM_CSS = """
         border-left: 4px solid #1d4ed8;
         border-radius: 8px;
         padding: 0.85rem 1rem;
+        margin-bottom: 0.55rem;
         box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
     .kpi-card.alert { border-left-color: #dc2626; }
@@ -137,6 +138,27 @@ CUSTOM_CSS = """
         font-size: 0.84rem;
         margin-top: 0.6rem;
         margin-bottom: 0.8rem;
+    }
+    /* Responsive adjustments for Android phones & small tablets */
+    @media (max-width: 768px) {
+        .main-header {
+            padding: 0.95rem 1rem;
+        }
+        .main-header h1 {
+            font-size: 1.25rem;
+            line-height: 1.3;
+        }
+        .main-header p {
+            font-size: 0.82rem;
+        }
+        .kpi-value {
+            font-size: 1.25rem;
+        }
+        .result-box {
+            padding: 0.8rem 0.9rem;
+            font-size: 0.9rem;
+            word-break: break-word;
+        }
     }
 </style>
 """
@@ -470,28 +492,63 @@ def page_single_detection(artifacts: ModelArtifacts | None, model_err: str | Non
 
     selected_model = model_selector("single")
 
+    # Mobile-friendly one-tap synthetic demo presets (not real customer records)
+    st.caption("Quick Demo Fill (synthetic test inputs for fast testing on mobile/desktop):")
+    q1, q2, q3 = st.columns(3)
+    if q1.button("Load Typical Normal Sample", use_container_width=True):
+        st.session_state["input_Time"] = 45000.0
+        st.session_state["input_Amount"] = 25.00
+        for feat in PCA_FEATURES:
+            st.session_state[f"input_{feat}"] = 0.0
+        st.rerun()
+    if q2.button("Load Extreme Outlier Sample", use_container_width=True):
+        st.session_state["input_Time"] = 85000.0
+        st.session_state["input_Amount"] = 4500.00
+        for feat in PCA_FEATURES:
+            st.session_state[f"input_{feat}"] = 0.0
+        st.session_state["input_V1"] = -6.0
+        st.session_state["input_V4"] = 5.5
+        st.session_state["input_V10"] = -8.0
+        st.session_state["input_V11"] = 6.0
+        st.session_state["input_V12"] = -9.0
+        st.session_state["input_V14"] = -10.0
+        st.session_state["input_V17"] = -11.0
+        st.rerun()
+    if q3.button("Reset to Defaults", use_container_width=True):
+        st.session_state["input_Time"] = 0.0
+        st.session_state["input_Amount"] = 100.00
+        for feat in PCA_FEATURES:
+            st.session_state[f"input_{feat}"] = 0.0
+        st.rerun()
+
+    # Ensure defaults exist cleanly in session state
+    st.session_state.setdefault("input_Time", 0.0)
+    st.session_state.setdefault("input_Amount", 100.0)
+    for feat in PCA_FEATURES:
+        st.session_state.setdefault(f"input_{feat}", 0.0)
+
     with st.form("single_tx_form"):
         st.markdown("#### Primary Transaction Details")
         col1, col2, col3 = st.columns([1, 1, 1])
         with col1:
-            tx_time = st.number_input("Time (seconds since start)", min_value=0.0, value=0.0, step=10.0)
+            tx_time = st.number_input("Time (seconds since start)", min_value=0.0, step=10.0, key="input_Time")
         with col2:
-            amount = st.number_input("Transaction Amount", min_value=0.0, value=100.0, step=10.0, format="%.2f")
+            amount = st.number_input("Transaction Amount", min_value=0.0, step=10.0, format="%.2f", key="input_Amount")
         with col3:
             save_to_db = st.checkbox("Save prediction to SQLite", value=True)
 
         pca_inputs: dict[str, float] = {}
-        with st.expander("PCA Features V1 – V14 (Anonymized)", expanded=True):
+        with st.expander("PCA Features V1 – V14 (Anonymized — optional to edit)", expanded=False):
             cols_a = st.columns(7)
             for idx, feat in enumerate(PCA_FEATURES[:14]):
                 with cols_a[idx % 7]:
-                    pca_inputs[feat] = st.number_input(feat, value=0.0, format="%.4f", key=f"input_{feat}")
+                    pca_inputs[feat] = st.number_input(feat, format="%.4f", key=f"input_{feat}")
 
-        with st.expander("PCA Features V15 – V28 (Anonymized)", expanded=False):
+        with st.expander("PCA Features V15 – V28 (Anonymized — optional to edit)", expanded=False):
             cols_b = st.columns(7)
             for idx, feat in enumerate(PCA_FEATURES[14:]):
                 with cols_b[idx % 7]:
-                    pca_inputs[feat] = st.number_input(feat, value=0.0, format="%.4f", key=f"input_{feat}")
+                    pca_inputs[feat] = st.number_input(feat, format="%.4f", key=f"input_{feat}")
 
         submitted = st.form_submit_button(
             "Analyze Transaction",

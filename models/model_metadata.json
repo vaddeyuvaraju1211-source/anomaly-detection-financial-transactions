@@ -40,7 +40,7 @@
       "type": "unsupervised",
       "train_seconds": 6.114,
       "train_rows_used": 198608,
-      "path": "C:\\Users\\vadde\\OneDrive\\Desktop\\Anomaly detection FT\\models\\isolation_forest.joblib"
+      "path": "models/isolation_forest.joblib"
     },
     "local_outlier_factor": {
       "display_name": "Local Outlier Factor",
@@ -48,7 +48,7 @@
       "novelty": true,
       "train_seconds": 20.183,
       "train_rows_used": 30000,
-      "path": "C:\\Users\\vadde\\OneDrive\\Desktop\\Anomaly detection FT\\models\\local_outlier_factor.joblib"
+      "path": "models/local_outlier_factor.joblib"
     },
     "random_forest": {
       "display_name": "Random Forest",
@@ -58,7 +58,7 @@
       "validation_f1_at_threshold": 0.869565,
       "train_seconds": 128.799,
       "train_rows_used": 198608,
-      "path": "C:\\Users\\vadde\\OneDrive\\Desktop\\Anomaly detection FT\\models\\random_forest.joblib"
+      "path": "models/random_forest.joblib"
     }
   },
   "score_quantiles": {
