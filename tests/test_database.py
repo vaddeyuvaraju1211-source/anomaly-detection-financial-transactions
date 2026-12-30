@@ -176,6 +176,46 @@ class TestDatabaseOperations(unittest.TestCase):
         self.assertIn("prediction_status", parsed[0])
         self.assertIn("anomaly_score", parsed[0])
 
+    def test_alert_status_counts_and_clear_all_records(self) -> None:
+        r1 = db.insert_transaction_prediction(
+            tx_time=15.0,
+            amount=500.0,
+            pca_features={"V1": -3.2},
+            model_key="random_forest",
+            model_name="Random Forest",
+            predicted_label=1,
+            prediction_status="Suspicious",
+            anomaly_score=0.88,
+            risk_level="High",
+            db_path=self.db_path,
+        )
+        r2 = db.insert_transaction_prediction(
+            tx_time=25.0,
+            amount=700.0,
+            pca_features={"V1": -4.0},
+            model_key="isolation_forest",
+            model_name="Isolation Forest",
+            predicted_label=1,
+            prediction_status="Suspicious",
+            anomaly_score=0.22,
+            risk_level="High",
+            db_path=self.db_path,
+        )
+        self.assertIsNotNone(r1["alert_id"])
+        self.assertIsNotNone(r2["alert_id"])
+        db.update_alert_status(r1["alert_id"], "Under Review", "Checking", db_path=self.db_path)
+
+        counts = db.get_alert_status_counts(self.db_path)
+        self.assertEqual(counts["total_alerts"], 2)
+        self.assertEqual(counts["Open"], 1)
+        self.assertEqual(counts["Under Review"], 1)
+
+        deleted = db.clear_all_records(self.db_path)
+        self.assertEqual(deleted["deleted_alerts"], 2)
+        self.assertEqual(deleted["deleted_predictions"], 2)
+        self.assertEqual(deleted["deleted_transactions"], 2)
+        self.assertEqual(db.get_summary_stats(self.db_path)["total_transactions"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -18,6 +18,7 @@ RAW_DATA_DIR: Path = DATA_DIR / "raw"
 PROCESSED_DATA_DIR: Path = DATA_DIR / "processed"
 RAW_DATASET_PATH: Path = RAW_DATA_DIR / "creditcard.csv"
 PREPROCESSING_SUMMARY_PATH: Path = PROCESSED_DATA_DIR / "preprocessing_summary.json"
+SAMPLE_TRANSACTIONS_PATH: Path = PROCESSED_DATA_DIR / "sample_transactions.csv"
 
 MODELS_DIR: Path = PROJECT_ROOT / "models"
 PREPROCESSOR_PATH: Path = MODELS_DIR / "preprocessor.joblib"

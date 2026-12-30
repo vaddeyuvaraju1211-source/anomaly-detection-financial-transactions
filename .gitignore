@@ -13,8 +13,9 @@ __pycache__/
 data/raw/*.csv
 data/raw/*.zip
 
-# Keep lightweight processed summary JSON; ignore large CSV/parquet dumps
+# Keep lightweight processed summary JSON & 200-row real demo sample; ignore large CSV/parquet dumps
 data/processed/*.csv
+!data/processed/sample_transactions.csv
 data/processed/*.parquet
 
 # Trained models (*.joblib total ~19 MB, all under GitHub's 100 MB limit)

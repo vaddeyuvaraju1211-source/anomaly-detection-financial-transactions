@@ -595,6 +595,43 @@ def update_alert_status(
         return cursor.rowcount > 0
 
 
+def get_alert_status_counts(db_path: Path | str = DB_PATH) -> dict[str, int]:
+    """Return counts of anomaly alerts grouped by analyst review status."""
+    init_db(db_path)
+    counts = {status: 0 for status in ALLOWED_REVIEW_STATUSES}
+    with get_connection(db_path) as conn:
+        rows = conn.execute(
+            """
+            SELECT review_status, COUNT(*) AS cnt
+            FROM anomaly_alerts
+            GROUP BY review_status;
+            """
+        ).fetchall()
+    for row in rows:
+        status = str(row["review_status"])
+        if status in counts:
+            counts[status] = int(row["cnt"])
+    counts["total_alerts"] = sum(counts.values())
+    return counts
+
+
+def clear_all_records(db_path: Path | str = DB_PATH) -> dict[str, int]:
+    """
+    Remove all logged transactions, predictions, and alerts (for resetting
+    interactive demos). Respects foreign-key order inside one transaction.
+    """
+    init_db(db_path)
+    with get_connection(db_path) as conn:
+        deleted_alerts = conn.execute("DELETE FROM anomaly_alerts;").rowcount
+        deleted_preds = conn.execute("DELETE FROM predictions;").rowcount
+        deleted_tx = conn.execute("DELETE FROM transactions;").rowcount
+    return {
+        "deleted_alerts": int(deleted_alerts),
+        "deleted_predictions": int(deleted_preds),
+        "deleted_transactions": int(deleted_tx),
+    }
+
+
 def main() -> int:
     path = init_db(DB_PATH)
     stats = get_summary_stats(path)
